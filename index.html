@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <style>
+        body { background: #0e0e0e; margin: 0; overflow: hidden; font-family: 'Georgia', serif; }
+        #container { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        
+        .message {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            z-index: 1;
+            max-width: 85%;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 2;
+            touch-action: none;
+        }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 50px;
+            margin: 15px 0;
+            display: inline-block;
+            animation: beat 1.2s infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h2 { color: #ff4d6d; font-size: 1.6rem; margin-bottom: 10px; }
+        p { font-size: 1.05rem; line-height: 1.6; color: #eee; margin: 10px 0; }
+        .signature { 
+            font-size: 0.9rem; 
+            color: #888; 
+            margin-top: 20px; 
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div class="message">
+        <h2>For Zareenah</h2>
+        <p>I hate that I’ve caused you pain again.</p>
+        <p>I’m so sorry for making you cry again, Lovey. You deserve so much more than my repeat mistakes.</p>
+        <div class="heart">❤</div>
+        <div class="signature">
+            Always yours, <br>
+            <strong>Denver</strong>
+        </div>
+    </div>
+    <canvas id="canvas"></canvas>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+
+    function init() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#1a1a2e');
+        grad.addColorStop(1, '#16213e');
+        
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.font = 'italic 16px Georgia';
+        ctx.textAlign = 'center';
+        ctx.fillText('Lovey, please gently scratch/rub your screen...', canvas.width/2, canvas.height/2);
+        
+        ctx.globalCompositeOperation = 'destination-out';
+    }
+
+    function scratch(e) {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+        const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 40, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
+    canvas.addEventListener('touchmove', (e) => { if(isDrawing) scratch(e); });
+    canvas.addEventListener('touchend', () => { isDrawing = false; });
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
